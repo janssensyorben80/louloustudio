@@ -867,6 +867,15 @@ footer .giant.in span{transform:translateY(0)}
 .loc-div .a{justify-self:end;text-align:right;font-size:.9rem;color:#F6F2EB;line-height:1.5}
 .loc-div .a b{display:block;font-weight:500;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#E4DBCE;margin-top:.3rem}
 @media (max-width:760px){.loc-div .wrap{grid-template-columns:1fr;text-align:center;gap:.6rem}.loc-div .a{justify-self:center;text-align:center}}
+.loc-sw{padding:clamp(3rem,6vw,5rem) 0 clamp(1.6rem,3vw,2.4rem);text-align:center}
+.loc-sw .sh{margin-left:auto;margin-right:auto}
+.loc-sw .sw{display:inline-flex;gap:.3rem;margin-top:1.8rem;padding:.35rem;border:1px solid var(--line);border-radius:999px;background:#fff}
+.loc-sw .sw button{font:inherit;font-size:.95rem;font-weight:500;border:0;background:transparent;color:var(--ink-2);padding:.8rem 1.8rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.loc-sw .sw button i{font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-left:.4rem}
+.loc-sw .sw button[aria-selected=true]{background:#59010E;color:#fff}
+.loc-sw .sw button:focus-visible{outline:2px solid #59010E;outline-offset:2px}
+.loc-pane[hidden]{display:none}
+@media (max-width:480px){.loc-sw .sw{display:flex}.loc-sw .sw button{flex:1;padding:.8rem .6rem}.loc-sw .sw button i{display:block;margin:.15rem 0 0}}
 #evForm .chk a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){.ev-wk{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ev-found{grid-template-columns:1fr}}
@@ -874,21 +883,17 @@ footer .giant.in span{transform:translateY(0)}
 .op-wk + .op-wk{margin-top:14px}
 #evForm .chk a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 </style>
-<section class="locs" id="locaties">
+<section class="loc-sw" id="locaties">
   <div class="wrap">
     <div class="eyebrow">Locaties</div>
-    <h2>Onze studio's in <em>Drongen en Evergem</em>.</h2>
-    <div class="grid">
-      <a class="loc rv" href="#drongen">
-        <img loading="lazy" decoding="async" src="pro-zaal-wide.jpg" alt="De lege reformerzaal van Loulou Studio Drongen onder de drapes">
-        <div class="in"><h3>Drongen</h3><p>Abdijmolenstraat 30 · 9031 Drongen (Gent)<br>Open — bekijk het rooster en boek online.</p></div>
-      </a>
-      <a class="loc rv" href="#evergem"><span class="soon">Binnenkort</span>
-        <div class="in"><h3>Evergem</h3><p>Dorpsplein 16A · 9940 Evergem<br>Nieuw — binnenkort open.</p></div>
-      </a>
+    <h2 class="sh">Kies je <em>studio</em></h2>
+    <div class="sw" role="tablist" aria-label="Kies een locatie">
+      <button type="button" role="tab" data-loc="drongen" aria-selected="true" aria-controls="loc-drongen">Drongen</button>
+      <button type="button" role="tab" data-loc="evergem" aria-selected="false" aria-controls="loc-evergem">Evergem <i>binnenkort</i></button>
     </div>
   </div>
 </section>
+<div class="loc-pane" id="loc-drongen" role="tabpanel">
 <div class="loc-div" id="drongen"><div class="wrap"><span class="n">Locatie 01</span><h2>Drongen</h2><span class="a">Abdijmolenstraat 30 · 9031 Drongen<b>Open</b></span></div></div>
 <section class="gallery">
   <div class="wrap gallery-head">
@@ -937,6 +942,8 @@ footer .giant.in span{transform:translateY(0)}
     </div>
   </div>
 </section>
+</div>
+<div class="loc-pane" id="loc-evergem" role="tabpanel" hidden>
 <div class="loc-div" id="evergem-locatie"><div class="wrap"><span class="n">Locatie 02</span><h2>Evergem</h2><span class="a">Dorpsplein 16A · 9940 Evergem<b>Binnenkort</b></span></div></div>
 <section class="op-sec alt" id="evergem">
   <div class="wrap">
@@ -964,6 +971,7 @@ footer .giant.in span{transform:translateY(0)}
     </div>
   </div>
 </section>
+</div>
 <section class="band">
   <picture><source media="(max-width:700px)" srcset="pro-zaal-warm.jpg"><img loading="lazy" decoding="async" src="pro-rust-wide.jpg" alt="Deelnemer ligt ontspannen op de reformer"></picture>
   <div class="over"><div class="rv"><h2 class="split">Klaar om te <em>starten</em>?</h2><a class="btn" href="reserveren.html">Boek je eerste les <span class="arr">→</span></a></div></div>
@@ -1405,6 +1413,27 @@ document.addEventListener('click',function(e){
 },true);
 })();</script>
 
+<script id="loc-switch-js">
+(function(){
+  var btns=document.querySelectorAll('.loc-sw [data-loc]'); if(!btns.length) return;
+  var EV=['#evergem','#evergem-locatie','#voorrang','#inschrijven'];
+  function show(loc,scrollTo){
+    btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.loc===loc?'true':'false');});
+    ['drongen','evergem'].forEach(function(l){var p=document.getElementById('loc-'+l); if(p) p.hidden=(l!==loc);});
+    window.dispatchEvent(new Event('resize'));
+    if(scrollTo){var t=document.querySelector(scrollTo); if(t) setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'});},60);}
+  }
+  function fromHash(){
+    var h=location.hash||window.__llHash||'';
+    if(EV.indexOf(h)>-1) show('evergem',h);
+    else if(h==='#drongen') show('drongen',h);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.loc);});});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href'); if(EV.indexOf(h)>-1){e.preventDefault();history.replaceState(null,'',h);show('evergem',h);} else if(h==='#drongen'){e.preventDefault();show('drongen',h);}});
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
 <script id="ev-form-js">
 (function(){
   // Web-app-URL van het Apps Script (eindigt op /exec). Leeg = niet gekoppeld: het formulier opent dan een mail naar Loulou.
