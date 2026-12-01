@@ -264,15 +264,14 @@ h2.wipe.in{clip-path:inset(-.25em -.1em -.25em -.1em)}
 .classes{background:var(--bordeaux);color:#F3ECE3;--line:rgba(243,236,227,.2);--muted:#DCCFC4;--accent:#E4DBCE}
 .classes .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start}
 .class-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.class{border-bottom:1px solid var(--line);padding:1.35rem 0;display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:baseline;cursor:pointer;transition:padding-left .4s}
-.class:hover,.class.active{padding-left:.6rem}
-.class .lvl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);min-width:5.5rem}
+.class{border-bottom:1px solid var(--line);padding:1.35rem 0;display:grid;grid-template-columns:10.5rem 1fr auto;gap:1.2rem;align-items:baseline;cursor:pointer}
+.class .lvl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .class h3{transition:color .3s}
 .class.active h3{color:var(--em)}
 .class .plus{font-family:var(--serif);font-size:1.6rem;line-height:1;transition:transform .4s}
 .class.active .plus{transform:rotate(45deg)}
-.class .desc{grid-column:2/4;max-height:0;overflow:hidden;color:var(--muted);transition:max-height .5s cubic-bezier(.2,.8,.2,1),margin .4s;margin-top:0}
-.class.active .desc{max-height:12rem;margin-top:.4rem}
+.class .desc{grid-column:2/4;max-height:0;overflow:hidden;color:var(--muted);margin-top:0}
+.class.active .desc{max-height:12rem;margin-top:.4rem;transition:max-height .5s cubic-bezier(.2,.8,.2,1),margin .4s}
 .meter{display:flex;gap:4px;margin-top:.8rem}
 .meter i{width:26px;height:3px;background:var(--line)}
 .meter i.f{background:var(--oak)}
@@ -574,8 +573,7 @@ footer .giant.in span{transform:translateY(0)}
   /* reformer classes: label above title, text full width */
   .classes .wrap{gap:1.8rem}
   .class{grid-template-columns:1fr auto;gap:.35rem 1rem;padding:1.1rem 0;align-items:center}
-  .class:hover,.class.active{padding-left:0}
-  .class .lvl{grid-column:1/-1;grid-row:1;min-width:0;font-size:.64rem}
+  .class .lvl{grid-column:1/-1;grid-row:1;font-size:.64rem;white-space:normal}
   .class h3{grid-column:1;grid-row:2;font-size:1.45rem;line-height:1.15}
   .class .plus{grid-column:2;grid-row:2}
   .class .desc{grid-column:1/-1;font-size:.95rem;line-height:1.6}
