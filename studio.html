@@ -859,36 +859,26 @@ footer .giant.in span{transform:translateY(0)}
 .ev-found ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
 .ev-found li{padding-left:1.6rem;position:relative;color:var(--ink-2)}
 .ev-found li::before{content:"";position:absolute;left:0;top:.45em;width:.85rem;height:.45rem;border-left:2px solid var(--bordeaux);border-bottom:2px solid var(--bordeaux);transform:rotate(-45deg)}
-.ev-card{display:grid;grid-template-columns:.9fr 1.1fr;background:#FBF9F5;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.ev-side{background:#59010E;color:#fff;padding:clamp(2.4rem,5vw,4.4rem);display:flex;flex-direction:column;justify-content:center;position:relative;text-align:center;align-items:center}
-.ev-side::before{content:"";position:absolute;inset:clamp(.8rem,1.6vw,1.3rem);border:1px solid rgba(228,219,206,.38);pointer-events:none}
-.ev-eye{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#E4DBCE}
-.ev-side h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);line-height:1.05;letter-spacing:.01em;margin:1.3rem 0 0;color:#fff}
-.ev-side h2 em{font-family:var(--serif);font-style:italic;color:#E4DBCE;display:block}
-.ev-side h2::after{content:"";display:block;width:2.6rem;height:1px;background:#E4DBCE;opacity:.7;margin:1.7rem auto}
-.ev-side p{margin:0 0 1.1rem;color:#F6F2EB;line-height:1.75;max-width:23rem;font-weight:300}
-.ev-side .ev-small{margin:.4rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#E4DBCE}
-.ev-card #evForm{border:0;border-radius:0;background:transparent;padding:clamp(2.2rem,5vw,4.4rem);gap:2rem 1.8rem;align-content:center}
-.ev-card #evForm label{font-size:.66rem;letter-spacing:.24em;gap:.2rem}
-.ev-card #evForm input:not([type=checkbox]){border:0;border-bottom:1px solid rgba(20,17,16,.32);border-radius:0;background:transparent;padding:.55rem 0 .7rem;font-size:1.05rem;transition:border-color .3s}
-.ev-card #evForm input:not([type=checkbox]):focus{outline:0;border-bottom-color:#59010E;box-shadow:0 1px 0 #59010E}
-.ev-card #evForm .chk{font-size:.86rem;line-height:1.6;letter-spacing:0;gap:.75rem}
-#evForm label i,#evForm .ev-req i{font-style:normal;color:#59010E}
-#evForm small{display:none;font-size:.78rem;letter-spacing:0;text-transform:none;color:#59010E;font-weight:400;margin-top:.35rem}
-#evForm.tried label:has(:invalid) small{display:block}
-#evForm.tried input:not([type=checkbox]):invalid{border-bottom-color:#59010E;box-shadow:0 1px 0 #59010E}
-#evForm .chk{flex-wrap:wrap}
-#evForm .chk span{flex:1}
-#evForm .chk small{flex-basis:100%;padding-left:1.8rem}
-.ev-card #evForm .btn{align-self:center;padding:1rem 1.9rem;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;border-radius:999px}
-#evForm .ev-req{align-self:center;justify-self:end;font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
-.ev-card #evForm .msg{border-radius:0;background:transparent;border-top:1px solid var(--line);padding:1rem 0 0;font-family:var(--serif);font-size:1.1rem}
-.ev-card #evForm .msg.err{color:#59010E}
-@media (max-width:860px){.ev-card{grid-template-columns:1fr}#evForm .ev-req{justify-self:start}.ev-card #evForm{gap:1.6rem}}
-.ev-card #evForm{grid-template-columns:1fr;gap:1.6rem}
-.ev-card #evForm input::placeholder{color:rgba(20,17,16,.32)}
-#evForm .ev-note{margin:0;font-size:.8rem;line-height:1.6;color:var(--muted)}
-#evForm .ev-note a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
+#voorrang.op-sec{padding:clamp(2rem,4vw,3.5rem) 0}
+.ev-nl{position:relative;background:#59010E;color:#fff;text-align:center;padding:clamp(2.6rem,5vw,4rem) clamp(1.4rem,4vw,3rem);border-radius:2px}
+.ev-nl::before{content:"";position:absolute;inset:clamp(.6rem,1.2vw,1rem);border:1px solid rgba(228,219,206,.38);pointer-events:none}
+.ev-nl>*{position:relative}
+.ev-nl .eyebrow{color:#E4DBCE;letter-spacing:.3em}
+.ev-nl h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.08;margin:.9rem 0 0;color:#fff}
+.ev-nl h2 em{font-family:var(--serif);font-style:italic;color:#E4DBCE}
+.ev-lead{margin:1rem auto 0;max-width:34rem;color:#F6F2EB;line-height:1.65;font-weight:300}
+.ev-nl #evForm{display:block;background:none;border:0;padding:0;margin:1.8rem auto 0;max-width:33rem}
+.ev-row{display:flex;align-items:center;gap:.4rem;background:#fff;border-radius:999px;padding:.35rem .35rem .35rem 1.4rem}
+.ev-nl #evForm .ev-row input{flex:1;min-width:0;border:0;background:transparent;padding:.7rem 0;font-size:1rem;outline:0;border-radius:0;color:var(--ink)}
+.ev-nl #evForm .ev-row input:focus{outline:0}
+.ev-row:focus-within{box-shadow:0 0 0 2px #E4DBCE}
+.ev-row .btn{flex:none;white-space:nowrap}
+#evForm small{display:none;font-size:.85rem;color:#fff;margin-top:.7rem}
+#evForm.tried:has(input:invalid) small{display:block}
+#evForm .ev-note{margin:.9rem 0 0;font-size:.8rem;color:#E4DBCE}
+#evForm .ev-note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ev-nl #evForm .msg{margin-top:1rem;text-align:center}
+@media (max-width:560px){.ev-row{flex-direction:column;align-items:stretch;border-radius:14px;padding:.4rem;gap:.3rem}.ev-nl #evForm .ev-row input{padding:.8rem 1rem;text-align:center}.ev-row .btn{justify-content:center}}
 #evForm .chk a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){.ev-wk{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ev-found{grid-template-columns:1fr}}
@@ -921,18 +911,18 @@ footer .giant.in span{transform:translateY(0)}
 </section>
 <section class="op-sec" id="voorrang">
   <div class="wrap">
-    <div id="inschrijven" class="ev-card rv" style="scroll-margin-top:90px">
-      <div class="ev-side">
-        <span class="ev-eye">Binnenkort in Evergem</span>
-        <h2>Blijf op <em>de hoogte</em></h2>
-        <p>Boeken kan nog niet. Laat je e-mailadres achter en je krijgt als eerste een mail zodra het rooster opengaat.</p>
-        <p class="ev-small">Gratis en zonder verplichting.</p>
-      </div>
+    <div id="inschrijven" class="ev-nl rv" style="scroll-margin-top:110px">
+      <div class="eyebrow">Binnenkort in Evergem</div>
+      <h2>Blijf op <em>de hoogte</em></h2>
+      <p class="ev-lead">Boeken kan nog niet. Laat je e-mailadres achter en je krijgt als eerste een mail zodra het rooster opengaat.</p>
       <form id="evForm" novalidate>
-        <label class="full"><span>E-mailadres <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="jouw@email.be" required><small>Vul een geldig e-mailadres in.</small></label>
+        <div class="ev-row">
+          <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Je e-mailadres" aria-label="E-mailadres (verplicht)" required>
+          <button class="btn btn-solid" type="submit">Blijf op de hoogte <span class="arr">→</span></button>
+        </div>
+        <small>Vul een geldig e-mailadres in.</small>
         <label class="hp" aria-hidden="true">Laat leeg<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-solid" type="submit">Blijf op de hoogte <span class="arr">→</span></button>
-        <p class="ev-note full">Je krijgt enkel mail over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
+        <p class="ev-note">Enkel nieuws over Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
     </div>
