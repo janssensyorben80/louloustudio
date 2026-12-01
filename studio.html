@@ -885,6 +885,10 @@ footer .giant.in span{transform:translateY(0)}
 .ev-card #evForm .msg{border-radius:0;background:transparent;border-top:1px solid var(--line);padding:1rem 0 0;font-family:var(--serif);font-size:1.1rem}
 .ev-card #evForm .msg.err{color:#59010E}
 @media (max-width:860px){.ev-card{grid-template-columns:1fr}#evForm .ev-req{justify-self:start}.ev-card #evForm{gap:1.6rem}}
+.ev-card #evForm{grid-template-columns:1fr;gap:1.6rem}
+.ev-card #evForm input::placeholder{color:rgba(20,17,16,.32)}
+#evForm .ev-note{margin:0;font-size:.8rem;line-height:1.6;color:var(--muted)}
+#evForm .ev-note a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 #evForm .chk a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){.ev-wk{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ev-found{grid-template-columns:1fr}}
@@ -925,14 +929,10 @@ footer .giant.in span{transform:translateY(0)}
         <p class="ev-small">Gratis en zonder verplichting.</p>
       </div>
       <form id="evForm" novalidate>
-        <label><span>Voornaam <i>*</i></span><input name="voornaam" autocomplete="given-name" required><small>Vul je voornaam in.</small></label>
-        <label><span>Achternaam <i>*</i></span><input name="achternaam" autocomplete="family-name" required><small>Vul je achternaam in.</small></label>
-        <label class="full"><span>E-mail <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" required><small>Vul een geldig e-mailadres in.</small></label>
-        <label class="full"><span>Gsm <i>*</i></span><input name="gsm" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ./()-]{8,}" required><small>Vul je gsm-nummer in.</small></label>
+        <label class="full"><span>E-mailadres <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="jouw@email.be" required><small>Vul een geldig e-mailadres in.</small></label>
         <label class="hp" aria-hidden="true">Laat leeg<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="chk full"><input type="checkbox" name="akkoord" required><span>Loulou mag me mailen over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>. <i>*</i></span><small>Vink dit aan om op de lijst te komen.</small></label>
         <button class="btn btn-solid" type="submit">Zet me op de lijst <span class="arr">→</span></button>
-        <span class="ev-req"><i>*</i> verplicht</span>
+        <p class="ev-note full">Je krijgt enkel mail over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -1416,19 +1416,18 @@ document.addEventListener('click',function(e){
   function show(t,cls){msg.className='msg '+cls;msg.textContent=t;}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!f.checkValidity()){f.classList.add('tried');var bad=f.querySelector(':invalid');if(bad)bad.focus();show('Vul de verplichte vakken in.','err');return;}
+    if(!f.checkValidity()){f.classList.add('tried');var bad=f.querySelector(':invalid');if(bad)bad.focus();show('','');return;}
     var d={};new FormData(f).forEach(function(v,k){d[k]=typeof v==='string'?v.trim():v;});
     if(d.website) return;
     d.akkoord='Ja';
     if(!ENDPOINT){
-      var b='Inschrijving lijst Loulou Evergem\n\nNaam: '+d.voornaam+' '+d.achternaam+'\nE-mail: '+d.email+'\nGsm: '+d.gsm+'\nAkkoord mails: Ja';
-      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem - '+d.voornaam+' '+d.achternaam)+'&body='+encodeURIComponent(b);
+      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem')+'&body='+encodeURIComponent('Zet me op de lijst voor Loulou Evergem.\n\nE-mail: '+d.email);
       return;
     }
     btn.disabled=true;btn.style.opacity=.6;show('Bezig met versturen…','ok');
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok) throw 0;return r.json();})
-      .then(function(j){if(!j||!j.ok) throw 0;f.reset();f.classList.remove('tried');try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt '+d.voornaam+'! Je staat op de lijst. Boeken kan nog niet: zodra het rooster opengaat, krijg je als eerste een mail.','ok');})
+      .then(function(j){if(!j||!j.ok) throw 0;f.reset();f.classList.remove('tried');try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt! Je staat op de lijst. Boeken kan nog niet: zodra het rooster opengaat, krijg je als eerste een mail.','ok');})
       .catch(function(){show('Er ging iets mis. Probeer opnieuw of mail ons via info@louloustudio.be.','err');})
       .finally(function(){btn.disabled=false;btn.style.opacity='';});
   });
