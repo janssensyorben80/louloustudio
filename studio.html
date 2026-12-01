@@ -876,7 +876,7 @@ footer .giant.in span{transform:translateY(0)}
         <div class="in"><h3>Drongen</h3><p>Abdijmolenstraat 30 · 9031 Drongen (Gent)<br>Open — bekijk het rooster en boek online.</p></div>
       </a>
       <a class="loc rv" href="#evergem"><span class="soon">Binnenkort</span>
-        <div class="in"><h3>Evergem</h3><p>Dorpsplein 16A · 9940 Evergem<br>Nieuw — schrijf je in en boek als eerste.</p></div>
+        <div class="in"><h3>Evergem</h3><p>Dorpsplein 16A · 9940 Evergem<br>Nieuw — boeken kan nog niet, zet je alvast op de lijst.</p></div>
       </a>
     </div>
   </div>
@@ -892,24 +892,24 @@ footer .giant.in span{transform:translateY(0)}
 <section class="op-sec" id="voorrang">
   <div class="wrap">
     <div class="eyebrow">Evergem · voorrang</div>
-    <h2 class="sh">Schrijf je in en <em>boek als eerste</em></h2>
+    <h2 class="sh">Boeken kan nog niet. <em>Zet je alvast op de lijst.</em></h2>
     <div class="ev-found">
       <div class="op-txt rv">
-        <p>De plaatsen per les zijn beperkt. Wie zich nu op de lijst zet, mag als eerste boeken wanneer het rooster van Evergem opengaat.</p>
+        <p>Het rooster van Evergem staat nog niet open, dus boeken kan nog niet. De plaatsen per les zijn beperkt: wie nu op de lijst staat, krijgt voorrang zodra het rooster opengaat.</p>
       </div>
       <ul class="rv">
-        <li>Je krijgt als eerste een mail wanneer je kan boeken.</li>
-        <li>Je boekt vóór iedereen anders.</li>
-        <li>Je kiest als eerste je vaste lesmomenten.</li>
+        <li>Je krijgt als eerste een mail zodra je kan boeken.</li>
+        <li>Je mag dan boeken vóór iedereen anders.</li>
+        <li>Zo kies je als eerste je vaste lesmomenten.</li>
       </ul>
     </div>
     <div id="inschrijven" style="scroll-margin-top:90px"><div class="op-form-wrap">
       <div class="op-txt rv">
-        <p>Inschrijven is gratis en verplicht je tot niets. Je krijgt meteen een bevestiging per mail.</p>
+        <p>Dit formulier is geen boeking. Je zet je enkel op de lijst: gratis en zonder verplichting. Je krijgt meteen een bevestiging per mail.</p>
         <ol class="op-steps">
-          <li><b>1</b><span>Je vult het formulier in.</span></li>
-          <li><b>2</b><span>Je krijgt een mail en boekt als eerste, vóór iedereen anders.</span></li>
-          <li><b>3</b><span>Je kiest je lessen en we zien je in Evergem.</span></li>
+          <li><b>1</b><span>Je zet je nu op de lijst.</span></li>
+          <li><b>2</b><span>Zodra het rooster opengaat, krijg je als eerste een mail.</span></li>
+          <li><b>3</b><span>Dan boek je je lessen, vóór iedereen anders.</span></li>
         </ol>
       </div>
       <form id="evForm" class="rv" novalidate>
@@ -1314,7 +1314,7 @@ footer .giant.in span{transform:translateY(0)}
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
       <h2 id="lpT">Binnenkort <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Schrijf je in op de lijst en boek als eerste.</p>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boeken kan nog niet. Zet je op de lijst en krijg als eerste bericht zodra het rooster opengaat.</p>
       <div class="cta">
         <a class="btn btn-solid" href="studio.html#inschrijven">Zet me op de lijst <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="studio.html#evergem" id="lpP">Meer info</a>
@@ -1421,7 +1421,7 @@ document.addEventListener('click',function(e){
     btn.disabled=true;btn.style.opacity=.6;show('Bezig met versturen…','ok');
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok) throw 0;return r.json();})
-      .then(function(j){if(!j||!j.ok) throw 0;f.reset();try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt '+d.voornaam+'! Je staat op de lijst. Je krijgt zo een bevestiging per mail.','ok');})
+      .then(function(j){if(!j||!j.ok) throw 0;f.reset();try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt '+d.voornaam+'! Je staat op de lijst. Boeken kan nog niet: zodra het rooster opengaat, krijg je als eerste een mail.','ok');})
       .catch(function(){show('Er ging iets mis. Probeer opnieuw of mail ons via info@louloustudio.be.','err');})
       .finally(function(){btn.disabled=false;btn.style.opacity='';});
   });
