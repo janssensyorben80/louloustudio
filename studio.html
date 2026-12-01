@@ -882,7 +882,7 @@ footer .giant.in span{transform:translateY(0)}
 #loc-drongen .x-prac .p{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.4rem 0 0}
 #loc-drongen .x-prac .p b{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:#59010E;margin-bottom:.4rem}
 #loc-drongen .x-prac .p p{line-height:1.6}
-.ev-prem{padding:clamp(3.5rem,7vw,6rem) 0 clamp(4rem,8vw,7rem)}
+.ev-prem{padding:clamp(2.5rem,4vw,3.5rem) 0 clamp(4rem,8vw,7rem)}
 .ev-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
 .ev-intro{margin:1.3rem 0 0;max-width:30rem;color:var(--ink-2);line-height:1.7;font-size:1.05rem}
 .ev-list{margin:2.4rem 0 0;border-top:1px solid var(--line)}
@@ -975,7 +975,7 @@ footer .giant.in span{transform:translateY(0)}
       </dl>
     </div>
     <div id="voorrang"><div id="inschrijven" class="ev-nl rv" style="scroll-margin-top:110px">
-      <div class="eyebrow">Als eerste op de hoogte</div>
+      <div class="eyebrow">Binnenkort in Evergem</div>
       <h2>Blijf op <em>de hoogte</em></h2>
       <p class="ev-lead">Boeken kan nog niet. Laat je e-mailadres achter en je krijgt als eerste een mail zodra het rooster opengaat.</p>
       <form id="evForm" novalidate>
@@ -1440,8 +1440,16 @@ document.addEventListener('click',function(e){
     btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.loc===loc?'true':'false');});
     ['drongen','evergem'].forEach(function(l){var p=document.getElementById('loc-'+l); if(p) p.hidden=(l!==loc);});
     window.dispatchEvent(new Event('resize'));
+    margins();
     if(scrollTo){var t=document.querySelector(scrollTo); if(t) setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'});},60);}
   }
+  function margins(){
+    var top=document.getElementById('locaties'); if(!top) return;
+    var desk=window.matchMedia('(min-width:981px)').matches, t0=top.getBoundingClientRect().top;
+    ['evergem','voorrang','inschrijven'].forEach(function(id){var el=document.getElementById(id); if(!el) return;
+      el.style.scrollMarginTop=(desk||id==='evergem')?Math.max(90,Math.round(el.getBoundingClientRect().top-t0+(desk?0:70)))+'px':'96px';});
+  }
+  window.addEventListener('load',function(){margins();});
   function fromHash(){
     var h=location.hash||window.__llHash||'';
     if(EV.indexOf(h)>-1) show('evergem',h);
