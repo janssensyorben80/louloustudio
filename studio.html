@@ -923,15 +923,15 @@ footer .giant.in span{transform:translateY(0)}
   <div class="wrap">
     <div id="inschrijven" class="ev-card rv" style="scroll-margin-top:90px">
       <div class="ev-side">
-        <span class="ev-eye">Evergem · voorrang</span>
-        <h2>Zet je op <em>de lijst</em></h2>
-        <p>Boeken kan nog niet. Wie op de lijst staat, krijgt als eerste een mail zodra het rooster opengaat en boekt vóór iedereen anders.</p>
+        <span class="ev-eye">Binnenkort in Evergem</span>
+        <h2>Blijf op <em>de hoogte</em></h2>
+        <p>Boeken kan nog niet. Laat je e-mailadres achter en je krijgt als eerste een mail zodra het rooster opengaat.</p>
         <p class="ev-small">Gratis en zonder verplichting.</p>
       </div>
       <form id="evForm" novalidate>
         <label class="full"><span>E-mailadres <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="jouw@email.be" required><small>Vul een geldig e-mailadres in.</small></label>
         <label class="hp" aria-hidden="true">Laat leeg<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-solid" type="submit">Zet me op de lijst <span class="arr">→</span></button>
+        <button class="btn btn-solid" type="submit">Blijf op de hoogte <span class="arr">→</span></button>
         <p class="ev-note full">Je krijgt enkel mail over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
@@ -1321,9 +1321,9 @@ footer .giant.in span{transform:translateY(0)}
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
       <h2 id="lpT">Binnenkort <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boeken kan nog niet. Zet je op de lijst en krijg als eerste bericht zodra het rooster opengaat.</p>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boeken kan nog niet. Blijf op de hoogte en krijg als eerste bericht zodra het rooster opengaat.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="studio.html#inschrijven">Zet me op de lijst <span class="arr">→</span></a>
+        <a class="btn btn-solid" href="studio.html#inschrijven">Blijf op de hoogte <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="studio.html#evergem" id="lpP">Meer info</a>
       </div>
     </div>
@@ -1421,13 +1421,13 @@ document.addEventListener('click',function(e){
     if(d.website) return;
     d.akkoord='Ja';
     if(!ENDPOINT){
-      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem')+'&body='+encodeURIComponent('Zet me op de lijst voor Loulou Evergem.\n\nE-mail: '+d.email);
+      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem')+'&body='+encodeURIComponent('Hou me op de hoogte van Loulou Evergem.\n\nE-mail: '+d.email);
       return;
     }
     btn.disabled=true;btn.style.opacity=.6;show('Bezig met versturen…','ok');
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok) throw 0;return r.json();})
-      .then(function(j){if(!j||!j.ok) throw 0;f.reset();f.classList.remove('tried');try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt! Je staat op de lijst. Boeken kan nog niet: zodra het rooster opengaat, krijg je als eerste een mail.','ok');})
+      .then(function(j){if(!j||!j.ok) throw 0;f.reset();f.classList.remove('tried');try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt! Zodra het rooster van Evergem opengaat, krijg je als eerste een mail.','ok');})
       .catch(function(){show('Er ging iets mis. Probeer opnieuw of mail ons via info@louloustudio.be.','err');})
       .finally(function(){btn.disabled=false;btn.style.opacity='';});
   });
