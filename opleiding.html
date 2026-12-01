@@ -7,7 +7,7 @@
 #inschrijven .op-form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.6rem,4vw,4rem);margin-top:1.8rem;align-items:start}
 #ttForm{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);border-radius:6px}
 #ttForm .full{grid-column:1/-1}
-#ttForm label{display:flex;flex-direction:column;gap:.35rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+#ttForm input,#ttForm select,#ttForm textarea{min-width:0;max-width:100%;box-sizing:border-box}#ttForm label{min-width:0;display:flex;flex-direction:column;gap:.35rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
 #ttForm input,#ttForm select,#ttForm textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;padding:.75rem .85rem;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
 #ttForm input:focus,#ttForm select:focus,#ttForm textarea:focus{outline:2px solid color-mix(in srgb,var(--bordeaux) 35%,transparent);border-color:var(--bordeaux)}
 #ttForm .chk{flex-direction:row;align-items:flex-start;gap:.6rem;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink-2);font-weight:400}
@@ -20,7 +20,7 @@
 .op-steps{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-direction:column;gap:1.1rem}
 .op-steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;color:var(--ink-2)}
 .op-steps b{font-family:var(--serif);font-weight:400;font-size:1.6rem;color:var(--bordeaux);line-height:1}
-@media (max-width:860px){#inschrijven .op-form-wrap{grid-template-columns:1fr}#ttForm{grid-template-columns:1fr}}
+@media (max-width:860px){#inschrijven .op-form-wrap{grid-template-columns:minmax(0,1fr)}#ttForm{grid-template-columns:minmax(0,1fr)}#inschrijven .op-form-wrap>*,#ttForm>*{min-width:0}}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reformer pilates opleiding in Drongen (Gent), april 2027 | Loulou Studio</title>
