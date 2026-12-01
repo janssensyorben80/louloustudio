@@ -859,6 +859,36 @@ footer .giant.in span{transform:translateY(0)}
 .ev-found ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
 .ev-found li{padding-left:1.6rem;position:relative;color:var(--ink-2)}
 .ev-found li::before{content:"";position:absolute;left:0;top:.45em;width:.85rem;height:.45rem;border-left:2px solid var(--bordeaux);border-bottom:2px solid var(--bordeaux);transform:rotate(-45deg)}
+.ev-card{display:grid;grid-template-columns:.9fr 1.1fr;background:#FBF9F5;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.ev-side{background:#59010E;color:#fff;padding:clamp(2.4rem,5vw,4.4rem);display:flex;flex-direction:column;justify-content:center;position:relative;text-align:center;align-items:center}
+.ev-side::before{content:"";position:absolute;inset:clamp(.8rem,1.6vw,1.3rem);border:1px solid rgba(228,219,206,.38);pointer-events:none}
+.ev-eye{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#E4DBCE}
+.ev-side h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);line-height:1.05;letter-spacing:.01em;margin:1.3rem 0 0;color:#fff}
+.ev-side h2 em{font-family:var(--serif);font-style:italic;color:#E4DBCE;display:block}
+.ev-side h2::after{content:"";display:block;width:2.6rem;height:1px;background:#E4DBCE;opacity:.7;margin:1.7rem auto}
+.ev-side p{margin:0 0 1.1rem;color:#F6F2EB;line-height:1.75;max-width:23rem;font-weight:300}
+.ev-side .ev-small{margin:.4rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#E4DBCE}
+.ev-card #evForm{border:0;border-radius:0;background:transparent;padding:clamp(2.2rem,5vw,4.4rem);gap:2rem 1.8rem;align-content:center}
+.ev-card #evForm label{font-size:.66rem;letter-spacing:.24em;gap:.2rem}
+.ev-card #evForm input:not([type=checkbox]){border:0;border-bottom:1px solid rgba(20,17,16,.32);border-radius:0;background:transparent;padding:.55rem 0 .7rem;font-size:1.05rem;transition:border-color .3s}
+.ev-card #evForm input:not([type=checkbox]):focus{outline:0;border-bottom-color:#59010E;box-shadow:0 1px 0 #59010E}
+.ev-card #evForm .chk{font-size:.86rem;line-height:1.6;letter-spacing:0;gap:.75rem}
+#evForm label i,#evForm .ev-req i{font-style:normal;color:#59010E}
+#evForm small{display:none;font-size:.78rem;letter-spacing:0;text-transform:none;color:#59010E;font-weight:400;margin-top:.35rem}
+#evForm.tried label:has(:invalid) small{display:block}
+#evForm.tried input:not([type=checkbox]):invalid{border-bottom-color:#59010E;box-shadow:0 1px 0 #59010E}
+#evForm .chk{flex-wrap:wrap}
+#evForm .chk span{flex:1}
+#evForm .chk small{flex-basis:100%;padding-left:1.8rem}
+.ev-card #evForm .btn{align-self:center;padding:1rem 1.9rem;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;border-radius:999px}
+#evForm .ev-req{align-self:center;justify-self:end;font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
+.ev-card #evForm .msg{border-radius:0;background:transparent;border-top:1px solid var(--line);padding:1rem 0 0;font-family:var(--serif);font-size:1.1rem}
+.ev-card #evForm .msg.err{color:#59010E}
+@media (max-width:860px){.ev-card{grid-template-columns:1fr}#evForm .ev-req{justify-self:start}.ev-card #evForm{gap:1.6rem}}
+.ev-card #evForm{grid-template-columns:1fr;gap:1.6rem}
+.ev-card #evForm input::placeholder{color:rgba(20,17,16,.32)}
+#evForm .ev-note{margin:0;font-size:.8rem;line-height:1.6;color:var(--muted)}
+#evForm .ev-note a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 #evForm .chk a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){.ev-wk{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ev-found{grid-template-columns:1fr}}
@@ -876,7 +906,7 @@ footer .giant.in span{transform:translateY(0)}
         <div class="in"><h3>Drongen</h3><p>Abdijmolenstraat 30 · 9031 Drongen (Gent)<br>Open — bekijk het rooster en boek online.</p></div>
       </a>
       <a class="loc rv" href="#evergem"><span class="soon">Binnenkort</span>
-        <div class="in"><h3>Evergem</h3><p>Dorpsplein 16A · 9940 Evergem<br>Nieuw — schrijf je in en boek als eerste.</p></div>
+        <div class="in"><h3>Evergem</h3><p>Dorpsplein 16A · 9940 Evergem<br>Nieuw — binnenkort open.</p></div>
       </a>
     </div>
   </div>
@@ -885,50 +915,27 @@ footer .giant.in span{transform:translateY(0)}
   <div class="wrap">
     <div class="eyebrow">Nieuw · Evergem</div>
     <h2 class="sh">Binnenkort <em>in Evergem</em></h2>
-    <div class="op-txt rv" style="max-width:46rem;margin-top:1.2rem"><p>Binnenkort vind je Loulou ook in Evergem, op het Dorpsplein 16A. Met een reformerzaal met twaalf reformers en een aparte zaal voor mat en barre. Dezelfde aanpak en dezelfde sfeer als in Drongen.</p></div>
-    <div class="op-wk ev-3"><div class="w rv"><div class="d">Zaal 1</div><h3>Reformer</h3><p>Een zaal met twaalf reformers. Je traint in groep, met een teacher die je begeleidt en corrigeert.</p></div><div class="w rv"><div class="d">Zaal 2</div><h3>Mat &amp; barre</h3><p>Een aparte zaal voor mat pilates en barre. Goed te combineren met je reformerlessen.</p></div><div class="w rv"><div class="d">Locatie</div><h3>Dorpsplein 16A</h3><p>In het centrum van Evergem. Dezelfde aanpak en dezelfde sfeer als in onze studio in Drongen.</p></div></div>
+    <div class="op-txt rv" style="max-width:46rem;margin-top:1.2rem"><p>Binnenkort vind je Loulou ook in Evergem, op het Dorpsplein 16A. Met een reformerzaal en een aparte zaal voor mat en barre. Dezelfde aanpak en dezelfde sfeer als in Drongen.</p></div>
+    <div class="op-wk ev-3"><div class="w rv"><div class="d">Zaal 1</div><h3>Reformer</h3><p>Je traint in groep, met een teacher die je begeleidt en corrigeert.</p></div><div class="w rv"><div class="d">Zaal 2</div><h3>Mat &amp; barre</h3><p>Een aparte zaal voor mat pilates en barre. Goed te combineren met je reformerlessen.</p></div><div class="w rv"><div class="d">Locatie</div><h3>Dorpsplein 16A</h3><p>In het centrum van Evergem. Dezelfde aanpak en dezelfde sfeer als in onze studio in Drongen.</p></div></div>
   </div>
 </section>
 <section class="op-sec" id="voorrang">
   <div class="wrap">
-    <div class="eyebrow">Evergem · voorrang</div>
-    <h2 class="sh">Schrijf je in en <em>boek als eerste</em></h2>
-    <div class="ev-found">
-      <div class="op-txt rv">
-        <p>De plaatsen per les zijn beperkt. Wie zich nu op de lijst zet, mag als eerste boeken wanneer het rooster van Evergem opengaat.</p>
+    <div id="inschrijven" class="ev-card rv" style="scroll-margin-top:90px">
+      <div class="ev-side">
+        <span class="ev-eye">Binnenkort in Evergem</span>
+        <h2>Blijf op <em>de hoogte</em></h2>
+        <p>Boeken kan nog niet. Laat je e-mailadres achter en je krijgt als eerste een mail zodra het rooster opengaat.</p>
+        <p class="ev-small">Gratis en zonder verplichting.</p>
       </div>
-      <ul class="rv">
-        <li>Je krijgt als eerste een mail wanneer je kan boeken.</li>
-        <li>Je boekt vóór iedereen anders.</li>
-        <li>Je kiest als eerste je vaste lesmomenten.</li>
-      </ul>
-    </div>
-    <div id="inschrijven" style="scroll-margin-top:90px"><div class="op-form-wrap">
-      <div class="op-txt rv">
-        <p>Inschrijven is gratis en verplicht je tot niets. Je krijgt meteen een bevestiging per mail.</p>
-        <ol class="op-steps">
-          <li><b>1</b><span>Je vult het formulier in.</span></li>
-          <li><b>2</b><span>Je krijgt een mail en boekt als eerste, vóór iedereen anders.</span></li>
-          <li><b>3</b><span>Je kiest je lessen en we zien je in Evergem.</span></li>
-        </ol>
-      </div>
-      <form id="evForm" class="rv" novalidate>
-        <label>Voornaam<input name="voornaam" autocomplete="given-name" required></label>
-        <label>Achternaam<input name="achternaam" autocomplete="family-name" required></label>
-        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-        <label>Gsm<input name="gsm" type="tel" autocomplete="tel" required></label>
-        <label>Woonplaats<input name="woonplaats" autocomplete="address-level2" required></label>
-        <label>Wat interesseert je?<select name="interesse" required><option value="">Kies…</option><option>Lessen in Evergem</option><option>Algemene info</option></select></label>
-        <label>Al ervaring met reformer?<select name="ervaring" required><option value="">Kies…</option><option>Nee</option><option>Een beetje</option><option>Ja</option></select></label>
-        
-        <label class="full">Hoe ken je Loulou?<select name="bron" required><option value="">Kies…</option><option value="Drongen-klant">Ik kom al naar Drongen</option><option>Instagram</option><option>Facebook</option><option value="Vrienden/familie">Via vrienden of familie</option><option value="Raam/bordje">Ik zag het aan het pand</option><option>Andere</option></select></label>
-        <label class="full">Wil je nog iets kwijt? (optioneel)<textarea name="opmerking" rows="3"></textarea></label>
+      <form id="evForm" novalidate>
+        <label class="full"><span>E-mailadres <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="jouw@email.be" required><small>Vul een geldig e-mailadres in.</small></label>
         <label class="hp" aria-hidden="true">Laat leeg<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="chk full"><input type="checkbox" name="akkoord" required><span>Loulou mag me mailen over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</span></label>
-        <button class="btn btn-solid" type="submit">Zet me op de lijst <span class="arr">→</span></button>
+        <button class="btn btn-solid" type="submit">Blijf op de hoogte <span class="arr">→</span></button>
+        <p class="ev-note full">Je krijgt enkel mail over de opening in Evergem. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
         <div class="msg" role="status" aria-live="polite"></div>
       </form>
-    </div></div>
+    </div>
   </div>
 </section>
 <section class="x-prac">
@@ -1314,9 +1321,9 @@ footer .giant.in span{transform:translateY(0)}
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
       <h2 id="lpT">Binnenkort <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Schrijf je in op de lijst en boek als eerste.</p>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boeken kan nog niet. Blijf op de hoogte en krijg als eerste bericht zodra het rooster opengaat.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="studio.html#inschrijven">Zet me op de lijst <span class="arr">→</span></a>
+        <a class="btn btn-solid" href="studio.html#inschrijven">Blijf op de hoogte <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="studio.html#evergem" id="lpP">Meer info</a>
       </div>
     </div>
@@ -1409,19 +1416,18 @@ document.addEventListener('click',function(e){
   function show(t,cls){msg.className='msg '+cls;msg.textContent=t;}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!f.checkValidity()){f.reportValidity();show('Vul alle verplichte velden in.','err');return;}
+    if(!f.checkValidity()){f.classList.add('tried');var bad=f.querySelector(':invalid');if(bad)bad.focus();show('','');return;}
     var d={};new FormData(f).forEach(function(v,k){d[k]=typeof v==='string'?v.trim():v;});
     if(d.website) return;
     d.akkoord='Ja';
     if(!ENDPOINT){
-      var b='Inschrijving lijst Loulou Evergem\n\nNaam: '+d.voornaam+' '+d.achternaam+'\nE-mail: '+d.email+'\nGsm: '+d.gsm+'\nWoonplaats: '+d.woonplaats+'\nInteresse: '+d.interesse+'\nErvaring reformer: '+d.ervaring+'\nHoe ken je Loulou: '+d.bron+'\nOpmerking: '+(d.opmerking||'-')+'\nAkkoord mails: Ja';
-      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem - '+d.voornaam+' '+d.achternaam)+'&body='+encodeURIComponent(b);
+      location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Lijst Evergem')+'&body='+encodeURIComponent('Hou me op de hoogte van Loulou Evergem.\n\nE-mail: '+d.email);
       return;
     }
     btn.disabled=true;btn.style.opacity=.6;show('Bezig met versturen…','ok');
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok) throw 0;return r.json();})
-      .then(function(j){if(!j||!j.ok) throw 0;f.reset();try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt '+d.voornaam+'! Je staat op de lijst. Je krijgt zo een bevestiging per mail.','ok');})
+      .then(function(j){if(!j||!j.ok) throw 0;f.reset();f.classList.remove('tried');try{sessionStorage.setItem('loulou-popup-evergem','1');}catch(x){}show('Bedankt! Zodra het rooster van Evergem opengaat, krijg je als eerste een mail.','ok');})
       .catch(function(){show('Er ging iets mis. Probeer opnieuw of mail ons via info@louloustudio.be.','err');})
       .finally(function(){btn.disabled=false;btn.style.opacity='';});
   });
