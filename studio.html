@@ -1464,7 +1464,7 @@ document.addEventListener('click',function(e){
 <script id="ev-form-js">
 (function(){
   // Web-app-URL van het Apps Script (eindigt op /exec). Leeg = niet gekoppeld: het formulier opent dan een mail naar Loulou.
-  var ENDPOINT='';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzLEJ8vVALCU22Eqr27qI6rvvdwf7WLUjXz2lIGxOHRsN38dC5suFxCVjCfnakx_Lcc0Q/exec';
   var f=document.getElementById('evForm'); if(!f) return;
   var msg=f.querySelector('.msg'), btn=f.querySelector('button[type=submit]');
   function show(t,cls){msg.className='msg '+cls;msg.textContent=t;}
