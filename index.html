@@ -519,59 +519,47 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-co
 @media (max-width:860px){.team .wrap{grid-template-columns:1fr}.team .ph{aspect-ratio:4/5}}
 /* ---- google reviews ---- */
 .reviews{background:var(--linen)}
-.rw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.4rem 2rem;flex-wrap:wrap}
-.rw-score{display:flex;align-items:center;gap:.9rem}
-.rw-num{font-family:var(--serif);font-size:clamp(3.2rem,5vw,4.4rem);line-height:.9;color:var(--bordeaux)}
-.rw-meta{display:flex;flex-direction:column;gap:.45rem}
-.rw-src{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .rw-stars{display:inline-block;width:5.667em;height:1em;font-size:1rem;background:var(--bordeaux);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M12 1.6l3 6.3 6.9.8-5.1 4.8 1.3 6.8L12 16.9l-6.1 3.4 1.3-6.8-5.1-4.8 6.9-.8z'/%3E%3C/svg%3E") 0 0/1.1667em 1em repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M12 1.6l3 6.3 6.9.8-5.1 4.8 1.3 6.8L12 16.9l-6.1 3.4 1.3-6.8-5.1-4.8 6.9-.8z'/%3E%3C/svg%3E") 0 0/1.1667em 1em repeat-x}
-.rw-score .rw-stars{font-size:1.15rem}
-.rw-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:2.6rem}
-.rcard{margin:0;grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.6rem 1.4rem;display:flex;flex-direction:column;gap:.9rem}
-.rcard .rw-stars{font-size:.78rem}
-.rcard blockquote{margin:0;flex:1 0 auto;font-family:var(--serif);font-size:1.3rem;line-height:1.32;color:var(--ink);text-wrap:pretty}
-.rcard.s blockquote{font-size:clamp(1.25rem,1.9vw,1.62rem);line-height:1.2}
-.rcard figcaption{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
-.rcard.feat{grid-column:1/span 6;grid-row:1/span 2;background:var(--bordeaux);border-color:transparent;color:#F3E9E1;padding:clamp(1.8rem,3.2vw,3rem);gap:0}
-.rcard.feat::before{content:"\201C";display:block;height:.34em;margin:-.06em 0 clamp(.9rem,1.6vw,1.5rem) -.04em;font-family:var(--serif);font-size:clamp(7rem,10.5vw,9.5rem);line-height:1;color:#E4DBCE;opacity:.38}
-.rcard.feat blockquote{flex:0 0 auto;margin-bottom:1.5rem;color:inherit;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.17;text-wrap:balance}
-.rcard.feat figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;border-top:1px solid rgba(243,236,227,.25);padding-top:1.1rem;color:#DCCFC4}
-.rcard.feat .rw-stars{font-size:.95rem;background:#E4DBCE}
-.rcard.l{grid-column:span 5}
-.rcard.c{grid-column:span 3}
-.rcard.a{grid-column:7/span 3;grid-row:1}
-.rcard.b{grid-column:7/span 3;grid-row:2}
-.rw-photo{grid-column:10/span 3;grid-row:1/span 2;position:relative;overflow:hidden;border-radius:18px;background:var(--linen-2);min-height:20rem}
-.rw-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.rw-photo:hover img{transform:scale(1)}
-.rw-grid>.rv:nth-child(2){transition-delay:.06s}.rw-grid>.rv:nth-child(3){transition-delay:.12s}.rw-grid>.rv:nth-child(4){transition-delay:.18s}.rw-grid>.rv:nth-child(6){transition-delay:.06s}.rw-grid>.rv:nth-child(7){transition-delay:.12s}
-.rw-foot{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:2.2rem}
-.rw-write{font-size:.86rem;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px;color:var(--ink-2)}
+.rw-quotes{display:grid;align-items:center;margin-top:clamp(1.8rem,3.2vw,2.8rem)}
+.rq{grid-area:1/1;margin:0;opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rq.on{opacity:1;transform:none;pointer-events:auto}
+.rq .rw-stars{font-size:.95rem}
+.rq blockquote{margin:1.1rem 0 0;font-family:var(--serif);font-size:clamp(1.7rem,2.75vw,2.5rem);line-height:1.15;color:var(--ink);text-wrap:balance}
+.rq figcaption{margin-top:1.3rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.rw-bar{display:flex;align-items:center;justify-content:space-between;gap:1.2rem 2rem;flex-wrap:wrap;margin-top:clamp(1.8rem,3.2vw,2.8rem);padding-top:1.4rem;border-top:1px solid var(--line)}
+.rw-nav{display:flex;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted)}
+.rw-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:inherit;transition:background .3s,color .3s}
+.rw-nav button:hover{background:var(--fg);color:var(--bg)}
+.rw-nav .n{font-family:var(--serif);font-size:1.4rem;color:var(--bordeaux)}
+.rw-write{display:inline-block;margin-top:1.3rem;font-size:.86rem;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px;color:var(--ink-2)}
 .rw-write:hover{color:var(--bordeaux)}
-@media (max-width:1023px){
-  .rw-grid{grid-template-columns:repeat(6,1fr)}
-  .rcard,.rcard.l{grid-column:span 3}
-  .rcard.s blockquote{font-size:1.5rem}
-  .rcard.feat{grid-column:1/-1;grid-row:auto}
-  .rcard.a{grid-column:1/span 4;grid-row:2}
-  .rcard.b{grid-column:1/span 4;grid-row:3}
-  .rcard.c{grid-column:1/span 4;grid-row:4}
-  .rw-photo{grid-column:5/span 2;grid-row:2/span 3;min-height:0}
+.rw-photo{position:relative;aspect-ratio:4/5;max-height:640px;justify-self:end;width:100%;overflow:hidden;border-radius:4px;background:var(--linen-2)}
+.rw-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.rw-chip{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem .7rem .95rem;border-radius:14px;background:var(--linen);box-shadow:0 18px 40px -20px rgba(20,17,16,.55)}
+.rw-num{font-family:var(--serif);font-size:2.5rem;line-height:.9;color:var(--bordeaux)}
+.rw-meta{display:flex;flex-direction:column;gap:.38rem}
+.rw-src{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){
+  .reviews .wrap{grid-template-columns:1fr;gap:2rem}
+  .rw-col{display:contents}
+  .rw-photo{order:1;aspect-ratio:3/2;max-height:none}
+  #rwStage{order:2}
+  .rw-write{order:3;justify-self:start;margin-top:-.6rem}
+  .rw-quotes{margin-top:0}
+  .rq blockquote{font-size:clamp(1.6rem,5.4vw,2.2rem)}
 }
 @media (max-width:700px){
   .team+.reviews{padding-top:3.25rem}
-  .rw-head{align-items:flex-start;gap:1.1rem}
-  .rw-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:1.8rem -16px 0;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .rw-grid::-webkit-scrollbar{display:none}
-  .rcard,.rcard.feat{flex:0 0 84%;scroll-snap-align:center;padding:1.4rem 1.35rem 1.25rem}
-  .rcard blockquote{display:flex;align-items:center;font-size:1.22rem}
-  .rcard.s blockquote{font-size:1.85rem;line-height:1.16}
-  .rcard.a{order:1}.rcard.l{order:2}.rw-photo{order:3}.rcard.b{order:4}.rcard.m{order:5}.rcard.c{order:6}
-  .rcard.feat::before{font-size:5rem}
-  .rcard.feat blockquote{font-size:1.5rem;line-height:1.2}
-  .rw-photo{flex:0 0 62%;scroll-snap-align:center;min-height:0}
-  .rw-foot{flex-direction:column;align-items:flex-start;gap:1rem;margin-top:1.4rem}
+  .reviews .wrap{gap:1.5rem}
+  .rq blockquote{margin-top:.9rem}
+  .rw-bar{margin-top:1.4rem;padding-top:1.1rem;gap:1rem}
+  .rw-bar .btn{width:100%;justify-content:center}
+  .rw-write{margin-top:-.4rem}
+  .rw-chip{left:12px;bottom:12px;padding:.6rem .95rem .55rem .8rem}
+  .rw-num{font-size:2.1rem}
 }
+@media (prefers-reduced-motion:reduce){.rq{transition:none;transform:none}}
 
 /* ---- footer ---- */
 footer{background:var(--bordeaux);color:#F3E9E1;--muted:#D9C3BC;--line:rgba(243,233,225,.25);padding:clamp(3.5rem,7vw,6rem) 0 0;overflow:hidden;position:relative}
@@ -857,48 +845,71 @@ footer .giant.in span{transform:translateY(0)}
 
 <section class="reviews" id="reviews" aria-labelledby="reviewsH">
   <div class="wrap">
-    <div class="rw-head">
-      <div><div class="eyebrow">Reviews</div><h2 id="reviewsH" data-anim="wipe">Wat onze leden <em>zeggen</em>.</h2></div>
-      <div class="rw-score"><span class="rw-num">5,0</span><div class="rw-meta"><span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span><span class="rw-src">Gemiddelde score op Google</span></div></div>
-    </div>
-    <div class="rw-grid">
-      <figure class="rcard feat rv">
-        <blockquote>De prachtige studio, de fijne sfeer en de ontzettend lieve en professionele lesgevers maken elke les een plezier. Je voelt je er meteen welkom en op je gemak.</blockquote>
-        <figcaption><span>Jasmien A.</span><span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span></figcaption>
-      </figure>
-      <figure class="rcard s a rv">
-        <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
-        <blockquote>Mooie, rustige studio en steeds correcte, professionele, persoonlijke en vriendelijke begeleiding!</blockquote>
-        <figcaption>Freya D.</figcaption>
-      </figure>
-      <figure class="rcard s b rv">
-        <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
-        <blockquote>Gezellige en kwalitatieve studio met reformer, mat en barre pilates!</blockquote>
-        <figcaption>Nina S.</figcaption>
-      </figure>
-      <div class="rw-photo rv"><img loading="lazy" decoding="async" src="pro-instructeur-les.jpg" alt="Instructeur begeleidt lachende deelnemers tijdens een reformerles"></div>
-      <figure class="rcard l rv">
-        <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
-        <blockquote>Hele fijne studio! Alessia is een ervaren “top” lesgeefster. Zeer professionele lessen in aangename sfeer. Kleine groepen en op die manier is de begeleiding uitstekend. Gewoon top!!</blockquote>
-        <figcaption>Lindsay T.</figcaption>
-      </figure>
-      <figure class="rcard m rv">
-        <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
-        <blockquote>Heel gezellig en toegankelijk voor iedereen! (…) Reformer Pilates met muziek voor een aangename ambiance en ook aandacht voor een fijne start en einde van de les.</blockquote>
-        <figcaption>Marie H.</figcaption>
-      </figure>
-      <figure class="rcard s c rv">
-        <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
-        <blockquote>Heel mooie studio met kwalitatieve lessen in een gezellige setting.</blockquote>
-        <figcaption>Hermien G.</figcaption>
-      </figure>
-    </div>
-    <div class="rw-foot">
-      <a class="btn btn-ghost" href="https://www.google.com/maps?cid=14018742580112791603" target="_blank" rel="noopener">Alle reviews op Google <span class="arr">→</span></a>
+    <div class="rw-col">
+      <div class="rw-hd"><div class="eyebrow">Reviews</div><h2 id="reviewsH" data-anim="wipe">Wat onze leden <em>zeggen</em>.</h2></div>
+      <div id="rwStage">
+        <div class="rw-quotes">
+          <figure class="rq on">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>De prachtige studio, de fijne sfeer en de ontzettend lieve en professionele lesgevers maken elke les een plezier. Je voelt je er meteen welkom en op je gemak.</blockquote>
+            <figcaption>Jasmien A. · Google review</figcaption>
+          </figure>
+          <figure class="rq" aria-hidden="true">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>Hele fijne studio! Alessia is een ervaren “top” lesgeefster. Zeer professionele lessen in aangename sfeer. Kleine groepen en op die manier is de begeleiding uitstekend. Gewoon top!!</blockquote>
+            <figcaption>Lindsay T. · Google review</figcaption>
+          </figure>
+          <figure class="rq" aria-hidden="true">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>Mooie, rustige studio en steeds correcte, professionele, persoonlijke en vriendelijke begeleiding!</blockquote>
+            <figcaption>Freya D. · Google review</figcaption>
+          </figure>
+          <figure class="rq" aria-hidden="true">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>Heel gezellig en toegankelijk voor iedereen! (…) Reformer Pilates met muziek voor een aangename ambiance en ook aandacht voor een fijne start en einde van de les.</blockquote>
+            <figcaption>Marie H. · Google review</figcaption>
+          </figure>
+          <figure class="rq" aria-hidden="true">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>Gezellige en kwalitatieve studio met reformer, mat en barre pilates!</blockquote>
+            <figcaption>Nina S. · Google review</figcaption>
+          </figure>
+          <figure class="rq" aria-hidden="true">
+            <span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span>
+            <blockquote>Heel mooie studio met kwalitatieve lessen in een gezellige setting.</blockquote>
+            <figcaption>Hermien G. · Google review</figcaption>
+          </figure>
+        </div>
+        <div class="rw-bar">
+          <div class="rw-nav"><button type="button" id="rwPrev" aria-label="Vorige review">←</button><span><span class="n" id="rwN">1</span> van 6</span><button type="button" id="rwNext" aria-label="Volgende review">→</button></div>
+          <a class="btn btn-ghost" href="https://www.google.com/maps?cid=14018742580112791603" target="_blank" rel="noopener">Alle reviews op Google <span class="arr">→</span></a>
+        </div>
+      </div>
       <a class="rw-write" href="https://g.page/r/CTMYRCUalIzCEAE/review" target="_blank" rel="noopener">Les gevolgd bij ons? Laat een review achter</a>
+    </div>
+    <div class="rw-photo rv">
+      <img loading="lazy" decoding="async" src="pro-instructeur-les.jpg" alt="Instructeur begeleidt lachende deelnemers tijdens een reformerles">
+      <div class="rw-chip"><span class="rw-num">5,0</span><div class="rw-meta"><span class="rw-stars" role="img" aria-label="5 van 5 sterren"></span><span class="rw-src">Score op Google</span></div></div>
     </div>
   </div>
 </section>
+<script>
+(function(){var st=document.getElementById('rwStage');if(!st)return;
+var qs=st.querySelectorAll('.rq'),nn=document.getElementById('rwN'),i=0,t=null,vis=false,hold=false,auto=true;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){i=(n+qs.length)%qs.length;for(var k=0;k<qs.length;k++){qs[k].classList.toggle('on',k===i);qs[k].setAttribute('aria-hidden',k===i?'false':'true');}if(nn)nn.textContent=i+1;}
+function stop(){clearTimeout(t);t=null;}
+function play(){stop();if(reduce||!auto||!vis||hold)return;t=setTimeout(function(){go(i+1);play();},4500+45*qs[i].textContent.length);}
+function manual(n){auto=false;stop();go(n);}
+st.addEventListener('mouseenter',function(){hold=true;stop();});st.addEventListener('mouseleave',function(){hold=false;play();});
+st.addEventListener('focusin',function(){hold=true;stop();});st.addEventListener('focusout',function(){hold=false;play();});
+document.getElementById('rwPrev').addEventListener('click',function(){manual(i-1);});
+document.getElementById('rwNext').addEventListener('click',function(){manual(i+1);});
+var sx=null,sy=null;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){manual(i+(dx<0?1:-1));}},{passive:true});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)play();else stop();},{threshold:.35}).observe(st);}
+})();
+</script>
 
 
 <section class="three" id="reformer">
