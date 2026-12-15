@@ -1131,6 +1131,7 @@ footer .giant.in span{transform:translateY(0)}
 .llbk{width:100%;max-width:440px;background:#F6F1EB;color:#1C1715;border-radius:18px 18px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .25s;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .llbk-ov.on .llbk{transform:none}
 @media (min-width:701px){.llbk-ov{align-items:center}.llbk{border-radius:18px;padding:26px 24px}}
+.llbk-n{margin:14px 4px 0;padding:12px 14px;border-radius:12px;background:rgba(89,1,14,.07);color:#59010E;font-size:.84rem;line-height:1.45}.llbk-n strong{font-weight:600}
 .llbk-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px}
 .llbk-h b{font-size:1.15rem;font-weight:600;color:#59010E}
 .llbk-x{background:none;border:0;font-size:1.6rem;line-height:1;color:#59010E;cursor:pointer;padding:4px 8px}
@@ -1153,7 +1154,8 @@ function open(){
  ov=document.createElement('div');ov.className='llbk-ov';
  ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies wat je wil boeken"><div class="llbk-h"><b>Wat wil je boeken?</b><button class="llbk-x" aria-label="Sluiten">&times;</button></div>'+
  '<a href="'+CP1+'" data-u="1"><span><strong>Reformer</strong><small>Groepsles op de reformer</small></span><span class="ar">&rarr;</span></a>'+
- '<a href="'+CP2+'" data-u="2"><span><strong>Mat &amp; barre</strong><small>Mat pilates of barre</small></span><span class="ar">&rarr;</span></a></div>';
+ '<a href="'+CP2+'" data-u="2"><span><strong>Mat &amp; barre</strong><small>Mat pilates of barre</small></span><span class="ar">&rarr;</span></a>'+
+ '<p class="llbk-n"><strong>24u annulatie.</strong> Annuleer je binnen de 24u voor de les of kom je niet, dan krijg je je credit niet terug.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
 }

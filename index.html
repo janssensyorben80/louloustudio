@@ -961,7 +961,7 @@ document.getElementById('rwPrev').addEventListener('click',function(){s(-1);});d
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/></svg></div><div><h3>Maak een account <em>in twee minuten</em></h3><p><a href="https://louloustudio.clubplanner.app/client/member/signUp" target="_blank" rel="noopener" style="text-decoration:underline">Maak hier je account aan</a>. Daarna log je in via de ledenlogin of de app en boek je je les.</p></div></div>
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 15h3"/></svg></div><div><h3>Kies je formule <em>starter, beurten of abonnement</em></h3><p>Nieuw? Neem het starter pack (2 lessen voor €32). Anders een beurtenkaart of abonnement. Voor mat en barre zijn er aparte beurtenkaarten.</p></div></div>
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M9 14l2 2 4-4"/></svg></div><div><h3>Reserveer je plaats <em>in het rooster</em></h3><p>Kies dag, uur en lestype. Je ziet meteen hoeveel plaatsen er nog vrij zijn en krijgt een bevestiging per mail.</p></div></div>
-        <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17c2-1 3-3 3-6V7a4 4 0 0 1 8 0v4c0 3 1 5 3 6"/><path d="M4 19h16M9 21h6"/></svg></div><div><h3>Kom 10 minuten vroeger <em>met je grip socks</em></h3><p>Zo heb je tijd om toe te komen en je reformer in te stellen. Verhinderd? Annuleer in dezelfde app.</p></div></div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17c2-1 3-3 3-6V7a4 4 0 0 1 8 0v4c0 3 1 5 3 6"/><path d="M4 19h16M9 21h6"/></svg></div><div><h3>Kom 10 minuten vroeger <em>met je grip socks</em></h3><p>Zo heb je tijd om toe te komen en je reformer in te stellen. Verhinderd? Annuleer ten laatste 24u voor de les in dezelfde app. Later annuleren of niet komen betekent dat je credit kwijt is.</p></div></div>
       </div>
       <a class="btn btn-solid" href="reserveren">Reserveer nu <span class="arr">→</span></a>
     </div>
@@ -1466,6 +1466,7 @@ document.getElementById('rwPrev').addEventListener('click',function(){s(-1);});d
 .llbk{width:100%;max-width:440px;background:#F6F1EB;color:#1C1715;border-radius:18px 18px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .25s;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .llbk-ov.on .llbk{transform:none}
 @media (min-width:701px){.llbk-ov{align-items:center}.llbk{border-radius:18px;padding:26px 24px}}
+.llbk-n{margin:14px 4px 0;padding:12px 14px;border-radius:12px;background:rgba(89,1,14,.07);color:#59010E;font-size:.84rem;line-height:1.45}.llbk-n strong{font-weight:600}
 .llbk-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px}
 .llbk-h b{font-size:1.15rem;font-weight:600;color:#59010E}
 .llbk-x{background:none;border:0;font-size:1.6rem;line-height:1;color:#59010E;cursor:pointer;padding:4px 8px}
@@ -1488,7 +1489,8 @@ function open(){
  ov=document.createElement('div');ov.className='llbk-ov';
  ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies wat je wil boeken"><div class="llbk-h"><b>Wat wil je boeken?</b><button class="llbk-x" aria-label="Sluiten">&times;</button></div>'+
  '<a href="'+CP1+'" data-u="1"><span><strong>Reformer</strong><small>Groepsles op de reformer</small></span><span class="ar">&rarr;</span></a>'+
- '<a href="'+CP2+'" data-u="2"><span><strong>Mat &amp; barre</strong><small>Mat pilates of barre</small></span><span class="ar">&rarr;</span></a></div>';
+ '<a href="'+CP2+'" data-u="2"><span><strong>Mat &amp; barre</strong><small>Mat pilates of barre</small></span><span class="ar">&rarr;</span></a>'+
+ '<p class="llbk-n"><strong>24u annulatie.</strong> Annuleer je binnen de 24u voor de les of kom je niet, dan krijg je je credit niet terug.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
 }
