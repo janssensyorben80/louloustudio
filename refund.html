@@ -1044,7 +1044,7 @@ footer .giant.in span{transform:translateY(0)}
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
       <h2 id="lpT">Nu te boeken <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Het rooster staat online: je kan nu al je plaats boeken.</p>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Het reformerrooster staat online: je kan nu al je plaats boeken.</p>
       <div class="cta">
         <a class="btn btn-solid" href="reserveren#evergem">Boek in Evergem <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="studio#evergem" id="lpP">Meer info</a>
@@ -1101,7 +1101,7 @@ footer .giant.in span{transform:translateY(0)}
 .llbk-n{margin:20px 0 0;padding:12px 14px;border-left:3px solid #59010E;background:rgba(89,1,14,.06);color:#4A423D;font-size:.88rem;line-height:1.5}.llbk-n strong{display:block;margin-bottom:2px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#59010E}
 </style>
 <script id="llbk-js">(function(){
-var CP1='https://louloustudio.clubplanner.app/client/registration/reservation/nested/1',CP2='https://louloustudio.clubplanner.app/client/registration/reservation/nested/2',CP5='https://louloustudio.clubplanner.app/client/registration/reservation/nested/5',CP6='https://louloustudio.clubplanner.app/client/registration/reservation/nested/6';
+var CP1='https://louloustudio.clubplanner.app/client/registration/reservation/nested/1',CP2='https://louloustudio.clubplanner.app/client/registration/reservation/nested/2',CP5='https://louloustudio.clubplanner.app/client/registration/reservation/nested/5';
 var page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
 if(page==='reserveren')return;
 function killPop(){try{sessionStorage.setItem('ll-booking','1')}catch(e){}var p=document.getElementById('lpOv');if(p)p.remove();}
@@ -1113,7 +1113,7 @@ function open(){
  ov=document.createElement('div');ov.className='llbk-ov';
  ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies je studio en je les"><div class="llbk-h"><b>Waar wil je <em>boeken?</em></b><button class="llbk-x" aria-label="Sluiten">&times;</button></div><div class="llbk-g">'+
  '<div class="llbk-s"><p class="llbk-l">Drongen</p><a href="'+CP1+'" data-u="1">Reformer<span class="ar">&rarr;</span></a><a href="'+CP2+'" data-u="2">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
- '<div class="llbk-s"><p class="llbk-l">Evergem</p><a href="'+CP5+'" data-u="5">Reformer<span class="ar">&rarr;</span></a><a href="'+CP6+'" data-u="6">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
+ '<div class="llbk-s"><p class="llbk-l">Evergem</p><a href="'+CP5+'" data-u="5">Reformer<span class="ar">&rarr;</span></a></div>'+
  '</div><p class="llbk-n"><strong>24u annulatie</strong>Annuleren kan kosteloos tot 24 uur voor de les. Annuleer je later of kom je niet, dan vervalt je credit.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
