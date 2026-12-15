@@ -1201,7 +1201,7 @@ footer .giant.in span{transform:translateY(0)}
 .llbk-s a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#141110;font-size:.98rem;padding:13px 0;border-top:1px solid rgba(20,17,16,.1);transition:color .15s}
 .llbk-s a .ar{color:#59010E;font-size:1.15rem;transition:transform .2s}
 .llbk-s a:hover{color:#59010E}.llbk-s a:hover .ar{transform:translateX(4px)}
-.llbk-n{margin:18px 0 0;color:#8F8779;font-size:.8rem;line-height:1.45}.llbk-n strong{font-weight:600}
+.llbk-n{margin:20px 0 0;padding:12px 14px;border-left:3px solid #59010E;background:rgba(89,1,14,.06);color:#4A423D;font-size:.88rem;line-height:1.5}.llbk-n strong{display:block;margin-bottom:2px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#59010E}
 </style>
 <script id="llbk-js">(function(){
 var CP1='https://louloustudio.clubplanner.app/client/registration/reservation/nested/1',CP2='https://louloustudio.clubplanner.app/client/registration/reservation/nested/2',CP5='https://louloustudio.clubplanner.app/client/registration/reservation/nested/5',CP6='https://louloustudio.clubplanner.app/client/registration/reservation/nested/6';
@@ -1217,7 +1217,7 @@ function open(){
  ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies je studio en je les"><div class="llbk-h"><b>Waar wil je <em>boeken?</em></b><button class="llbk-x" aria-label="Sluiten">&times;</button></div><div class="llbk-g">'+
  '<div class="llbk-s"><p class="llbk-l">Drongen</p><a href="'+CP1+'" data-u="1">Reformer<span class="ar">&rarr;</span></a><a href="'+CP2+'" data-u="2">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
  '<div class="llbk-s"><p class="llbk-l">Evergem</p><a href="'+CP5+'" data-u="5">Reformer<span class="ar">&rarr;</span></a><a href="'+CP6+'" data-u="6">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
- '</div><p class="llbk-n">Annuleren kan kosteloos tot 24 uur voor de les. Bij later annuleren of afwezigheid vervalt je credit.</p></div>';
+ '</div><p class="llbk-n"><strong>24u annulatie</strong>Annuleren kan kosteloos tot 24 uur voor de les. Annuleer je later of kom je niet, dan vervalt je credit.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
 }
