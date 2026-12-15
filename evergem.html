@@ -916,7 +916,7 @@ footer .giant.in span{transform:translateY(0)}
       <h2>Boek je <em>plaats</em></h2>
       <p class="ev-lead">Het reformerrooster van Evergem staat online. Boek je les meteen in Clubplanner, met hetzelfde account als in Drongen. Mat en barre volgen later.</p>
       <div class="ev-bk"><a class="btn btn-solid" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/5" target="_blank" rel="noopener">Boek reformer in Evergem <span class="arr">→</span></a></div>
-      <small class="ev-24"><strong>24u annulatie</strong>Annuleren kan kosteloos tot 24 uur voor de les. Annuleer je later of kom je niet, dan vervalt je credit.</small>
+      <small class="ev-24"><strong>24u annulatie</strong>Annuleren kan gratis tot 24 uur voor de les. Annuleer je later of kom je niet, dan is je beurt verbruikt.</small>
     </div></div>
   </div>
 </section>
@@ -1364,7 +1364,7 @@ function open(){
  ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies je studio en je les"><div class="llbk-h"><b>Waar wil je <em>boeken?</em></b><button class="llbk-x" aria-label="Sluiten">&times;</button></div><div class="llbk-g">'+
  '<div class="llbk-s"><p class="llbk-l">Drongen</p><a href="'+CP1+'" data-u="1">Reformer<span class="ar">&rarr;</span></a><a href="'+CP2+'" data-u="2">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
  '<div class="llbk-s"><p class="llbk-l">Evergem</p><a href="'+CP5+'" data-u="5">Reformer<span class="ar">&rarr;</span></a></div>'+
- '</div><p class="llbk-n"><strong>24u annulatie</strong>Annuleren kan kosteloos tot 24 uur voor de les. Annuleer je later of kom je niet, dan vervalt je credit.</p></div>';
+ '</div><p class="llbk-n"><strong>24u annulatie</strong>Annuleren kan gratis tot 24 uur voor de les. Annuleer je later of kom je niet, dan is je beurt verbruikt.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
 }
