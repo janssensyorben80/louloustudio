@@ -1092,14 +1092,15 @@ location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Sollici
 <div class="lp-ov" id="lpOv" role="dialog" aria-modal="true" aria-labelledby="lpT" aria-hidden="true">
   <div class="lp">
     <button class="x" id="lpX" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="ph" style="background:#59010E;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.8rem,4vw,3rem);min-height:460px"><span style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#E4DBCE">Loulou pilates studio</span><div style="font-family:var(--serif);font-style:italic;font-size:2.2rem;color:#E4DBCE;margin-top:.8rem">binnenkort in</div><div style="font-family:var(--serif);font-size:clamp(3.6rem,7vw,5.6rem);line-height:1;margin-top:.2rem;white-space:nowrap">Evergem</div></div>
+    <div class="ph" style="background:#59010E;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.8rem,4vw,3rem);min-height:460px"><span style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#E4DBCE">Loulou pilates studio</span><div style="font-family:var(--serif);font-style:italic;font-size:2.2rem;color:#E4DBCE;margin-top:.8rem">nieuw in</div><div style="font-family:var(--serif);font-size:clamp(3.6rem,7vw,5.6rem);line-height:1;margin-top:.2rem;white-space:nowrap">Evergem</div></div>
     <div class="tx">
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
-      <h2 id="lpT">Binnenkort <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boekingen gaan open op woensdag 16/12 om 17u.</p>
+      <h2 id="lpT">Nu te boeken <em style="display:block">in Evergem</em></h2>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Het reformerrooster staat online: je kan nu al je plaats boeken.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="studio#evergem" id="lpP">Meer info <span class="arr">→</span></a>
+        <a class="btn btn-solid" href="reserveren#evergem">Boek in Evergem <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="studio#evergem" id="lpP">Meer info</a>
       </div>
     </div>
   </div>
@@ -1107,7 +1108,7 @@ location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Sollici
 <script>
 (function(){
   var ov=document.getElementById('lpOv'); if(!ov)return;
-  var KEY='loulou-popup-evergem';
+  var KEY='loulou-popup-evergem-boek';
   // homepage: always; subpages: once per browser session
   // only on the homepage, at most once per visit, and never once someone is already on their way to book
   var isHome=!!document.querySelector('main.home');
@@ -1138,21 +1139,22 @@ location.href='mailto:info@louloustudio.be?subject='+encodeURIComponent('Sollici
 <style id="llbk-css">
 .llbk-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(28,23,21,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
 .llbk-ov.on{opacity:1}
-.llbk{width:100%;max-width:440px;background:#F6F1EB;color:#1C1715;border-radius:18px 18px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .25s;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.llbk{width:100%;max-width:440px;background:#F6F2EB;color:#141110;border-radius:18px 18px 0 0;padding:26px 24px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .25s;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .llbk-ov.on .llbk{transform:none}
-@media (min-width:701px){.llbk-ov{align-items:center}.llbk{border-radius:18px;padding:26px 24px}}
-.llbk-n{margin:14px 4px 0;padding:12px 14px;border-radius:12px;background:rgba(89,1,14,.07);color:#59010E;font-size:.84rem;line-height:1.45}.llbk-n strong{font-weight:600}
-.llbk-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px}
-.llbk-h b{font-size:1.15rem;font-weight:600;color:#59010E}
+@media (min-width:701px){.llbk-ov{align-items:center}.llbk{max-width:560px;border-radius:18px;padding:32px 34px 28px}.llbk-g{grid-template-columns:1fr 1fr;gap:34px}}
+.llbk-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 22px}
+.llbk-h b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem;line-height:1;color:#59010E}.llbk-h b em{font-style:italic;color:#8E705B}
 .llbk-x{background:none;border:0;font-size:1.6rem;line-height:1;color:#59010E;cursor:pointer;padding:4px 8px}
-.llbk a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;background:#fff;border:1px solid rgba(89,1,14,.18);border-radius:14px;padding:16px 18px;margin-top:10px;color:#1C1715}
-.llbk a:hover{border-color:#59010E}
-.llbk a strong{display:block;font-size:1.05rem;color:#59010E}
-.llbk a small{display:block;font-size:.85rem;color:#6E625A;margin-top:2px}
-.llbk a span.ar{font-size:1.3rem;color:#59010E}
+.llbk-g{display:grid;gap:22px}
+.llbk-s{border-bottom:1px solid rgba(20,17,16,.12)}
+.llbk-l{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px;font-family:Manrope,system-ui,sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.1;color:#59010E}.llbk-l span{font-family:Manrope,system-ui,sans-serif;font-size:.74rem;letter-spacing:.06em;color:#8F8779}
+.llbk-s a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#141110;font-size:.98rem;padding:13px 0;border-top:1px solid rgba(20,17,16,.1);transition:color .15s}
+.llbk-s a .ar{color:#59010E;font-size:1.15rem;transition:transform .2s}
+.llbk-s a:hover{color:#59010E}.llbk-s a:hover .ar{transform:translateX(4px)}
+.llbk-n{margin:20px 0 0;padding:12px 14px;border-left:3px solid #59010E;background:rgba(89,1,14,.06);color:#4A423D;font-size:.88rem;line-height:1.5}.llbk-n strong{display:block;margin-bottom:2px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#59010E}
 </style>
 <script id="llbk-js">(function(){
-var CP1='https://louloustudio.clubplanner.app/client/registration/reservation/nested/1',CP2='https://louloustudio.clubplanner.app/client/registration/reservation/nested/2';
+var CP1='https://louloustudio.clubplanner.app/client/registration/reservation/nested/1',CP2='https://louloustudio.clubplanner.app/client/registration/reservation/nested/2',CP5='https://louloustudio.clubplanner.app/client/registration/reservation/nested/5';
 var page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
 if(page==='reserveren')return;
 function killPop(){try{sessionStorage.setItem('ll-booking','1')}catch(e){}var p=document.getElementById('lpOv');if(p)p.remove();}
@@ -1162,10 +1164,10 @@ function close(){if(!ov)return;ov.classList.remove('on');var o=ov;ov=null;setTim
 function open(){
  if(ov)return;killPop();
  ov=document.createElement('div');ov.className='llbk-ov';
- ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies wat je wil boeken"><div class="llbk-h"><b>Wat wil je boeken?</b><button class="llbk-x" aria-label="Sluiten">&times;</button></div>'+
- '<a href="'+CP1+'" data-u="1"><span><strong>Reformer</strong><small>Groepsles op de reformer</small></span><span class="ar">&rarr;</span></a>'+
- '<a href="'+CP2+'" data-u="2"><span><strong>Mat &amp; barre</strong><small>Mat pilates of barre</small></span><span class="ar">&rarr;</span></a>'+
- '<p class="llbk-n"><strong>24u annulatie.</strong> Annuleer je binnen de 24u voor de les of kom je niet, dan krijg je je credit niet terug.</p></div>';
+ ov.innerHTML='<div class="llbk" role="dialog" aria-modal="true" aria-label="Kies je studio en je les"><div class="llbk-h"><b>Waar wil je <em>boeken?</em></b><button class="llbk-x" aria-label="Sluiten">&times;</button></div><div class="llbk-g">'+
+ '<div class="llbk-s"><p class="llbk-l">Drongen</p><a href="'+CP1+'" data-u="1">Reformer<span class="ar">&rarr;</span></a><a href="'+CP2+'" data-u="2">Mat &amp; barre<span class="ar">&rarr;</span></a></div>'+
+ '<div class="llbk-s"><p class="llbk-l">Evergem</p><a href="'+CP5+'" data-u="5">Reformer<span class="ar">&rarr;</span></a></div>'+
+ '</div><p class="llbk-n"><strong>24u annulatie</strong>Annuleren kan gratis tot 24 uur voor de les. Annuleer je later of kom je niet, dan is je beurt verbruikt.</p></div>';
  document.body.appendChild(ov);requestAnimationFrame(function(){ov&&ov.classList.add('on')});
  ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();var u=a.href;close();go(u);return;}if(e.target===ov||e.target.closest('.llbk-x'))close();});
 }
@@ -1178,8 +1180,6 @@ document.addEventListener('click',function(e){
  var hash=(h.split('#')[1]||'');
  if(hash==='privesessie'||/zo reserveer/i.test(a.textContent))return;
  e.preventDefault();e.stopPropagation();
- if(hash==='matbarre')return go(CP2);
- if(hash==='reformer'||page==='reformer')return go(CP1);
  open();
 },true);
 })();</script>

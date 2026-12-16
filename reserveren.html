@@ -683,6 +683,7 @@ footer .giant.in span{transform:translateY(0)}
 .bk-terms .t p{color:var(--ink-2);margin:0;font-size:.95rem}
 @media (max-width:860px){.chip{padding:.55rem .85rem;font-size:.82rem}#bkDisc{flex-wrap:nowrap}#bkDisc>span{display:none}.bk-days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.bk-days::-webkit-scrollbar{display:none}.bk-days button{flex:0 0 4.4rem;scroll-snap-align:start}.bk-pk .grid,.bk-terms .grid{grid-template-columns:1fr}.bk-priv .wrap{grid-template-columns:1fr}.bk-row{grid-template-columns:4.2rem 1fr;gap:.6rem 1rem}.bk-row .sp{grid-column:2}.bk-row .btn{grid-column:2;justify-self:start}.bk-days{gap:4px}.bk-days button b{font-size:1.2rem}}
  .guide{padding-top:clamp(4rem,8vw,7rem)}</style>
+<style>#evergem.anc{display:block;position:relative;top:-90px}.bk-split .sp-card .tx{flex:1;display:flex;flex-direction:column}.bk-split .sp-card .tx p{flex:1}.sp-card .bt.st{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.8rem}.sp-card .bt.st .btn{justify-content:center}.sp-card .bt.st .soon{display:flex;align-items:center;justify-content:center;height:2.9rem;font-size:.85rem;font-style:italic;color:var(--muted)}.sp-card .bt.st .btn{height:2.9rem;box-sizing:border-box;padding-top:0;padding-bottom:0}@media (max-width:760px){.sp-card .bt.st{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <script>try{(function(){var f=true;try{var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,r=document.referrer?new URL(document.referrer).origin:'';var seen=false;try{seen=sessionStorage.getItem('ll-seen')==='1';sessionStorage.setItem('ll-seen','1');}catch(e){}f=n==='reload'||(r!==location.origin&&!seen);}catch(e){}var last=(location.pathname.split('/').pop()||'');var home=last===''||/^index(\.html)?$/.test(last);window.__llHomeAgain=home&&!f;if(/^reserveren(\.html)?$/.test(last))f=false;window.__llFirst=f;if(!f)document.documentElement.classList.add('nocurtain');else{var de=document.documentElement;de.classList.add('ll-lock');try{history.scrollRestoration='manual';}catch(x){}var hs=location.hash;if(hs&&hs.length>1){window.__llHash=hs;try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}var top0=function(){if(de.classList.contains('ll-lock'))scrollTo(0,0);};top0();addEventListener('DOMContentLoaded',top0);addEventListener('load',top0);var blk=function(e){if(de.classList.contains('ll-lock')){e.preventDefault();try{window.__llSkip&&window.__llSkip();}catch(x){}}};addEventListener('touchmove',blk,{passive:false});addEventListener('wheel',blk,{passive:false});window.__llUnlock=function(){if(!de.classList.contains('ll-lock'))return;de.classList.remove('ll-lock');removeEventListener('touchmove',blk);removeEventListener('wheel',blk);var h=window.__llHash;if(h){window.__llHash=null;try{history.replaceState(null,'',h);}catch(x){}setTimeout(function(){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);}};setTimeout(window.__llUnlock,12000);}})()}catch(e){}</script>
@@ -714,24 +715,24 @@ footer .giant.in span{transform:translateY(0)}
 </div>
 
 <main id="top">
-<section class="pagehead"><div class="wrap"><div class="eyebrow">Boek</div><h1>Boek je <em>plaats</em></h1><p>Kies een formule, reserveer een groepsles of vraag een privésessie aan. Alles loopt via Clubplanner: één account voor al je lessen.</p></div></section><section class="ann24" aria-label="Annulatiebeleid"><div class="wrap"><div class="ann24-b"><b>24u annulatie</b><p>Annuleer je binnen de 24u voor de les of kom je niet, dan krijg je je credit niet terug. Dat geldt ook bij een abonnement.</p><a href="#afspraken">Alle afspraken</a></div></div></section><style>.ann24{padding-block:0 clamp(1.5rem,4vw,2.5rem)}.ann24-b{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem 1.6rem;align-items:center;background:#59010E;color:#fff;border-radius:10px;padding:1.2rem 1.5rem}.ann24-b b{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}.ann24-b p{margin:0;font-size:.95rem;color:rgba(255,255,255,.9)}.ann24-b a{color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}@media (max-width:700px){.ann24-b{grid-template-columns:1fr}}</style>
+<section class="pagehead"><div class="wrap"><div class="eyebrow">Boek</div><h1>Boek je <em>plaats</em></h1><p>Kies een formule, reserveer een groepsles of vraag een privésessie aan. Alles loopt via Clubplanner: één account voor al je lessen.</p></div></section><section class="ann24" aria-label="Annulatiebeleid"><div class="wrap"><div class="ann24-b"><b>24u annulatie</b><p>Annuleer je binnen de 24u voor de les of kom je niet, dan is je beurt verbruikt. Dat geldt ook bij een abonnement.</p><a href="#afspraken">Alle afspraken</a></div></div></section><style>.ann24{padding-block:0 clamp(1.5rem,4vw,2.5rem)}.ann24-b{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem 1.6rem;align-items:center;background:#59010E;color:#fff;border-radius:10px;padding:1.2rem 1.5rem}.ann24-b b{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}.ann24-b p{margin:0;font-size:.95rem;color:rgba(255,255,255,.9)}.ann24-b a{color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}@media (max-width:700px){.ann24-b{grid-template-columns:1fr}}</style>
 <section class="bk-split" id="kies">
   <div class="wrap">
-    <div class="eyebrow">Wat wil je boeken?</div>
+    <div class="eyebrow">Kies je les en je studio</div><span id="evergem" class="anc"></span>
     <div class="grid">
       <div class="sp-card rv"><div class="ph"><img src="pro-flow.jpg" alt="Reformerles bij Loulou Studio" loading="lazy"></div>
         <div class="tx"><h3>Reformer</h3><p>Groepslessen op de reformer: Foundations, Flow, Sculpt en Bootcamp. Losse les €25.</p>
-        <div class="bt"><a class="btn btn-solid" href="#groepsles" data-disc="reformer">Bekijk het rooster <span class="arr">→</span></a><a class="lnk" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/1" target="_blank" rel="noopener">Direct in Clubplanner</a></div></div></div>
+        <div class="bt st"><a class="btn btn-solid" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/1" target="_blank" rel="noopener">Drongen <span class="arr">→</span></a><a class="btn btn-solid" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/5" target="_blank" rel="noopener">Evergem <span class="arr">→</span></a></div><div class="bt"><a class="lnk" href="#groepsles" data-disc="reformer">Bekijk het rooster van Drongen</a></div></div></div>
       <div class="sp-card rv"><div class="ph"><img src="card-barre.jpg" alt="Mat en barre bij Loulou Studio" style="object-position:50% 40%" loading="lazy"></div>
         <div class="tx"><h3>Mat &amp; barre</h3><p>Mat pilates en barre in onze nieuwe zaal. Losse les €18, beurtenkaarten vanaf €85.</p>
-        <div class="bt"><a class="btn btn-solid" href="#groepsles" data-disc="matbarre">Bekijk het rooster <span class="arr">→</span></a><a class="lnk" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/2" target="_blank" rel="noopener">Direct in Clubplanner</a></div></div></div>
+        <div class="bt st"><a class="btn btn-solid" href="https://louloustudio.clubplanner.app/client/registration/reservation/nested/2" target="_blank" rel="noopener">Drongen <span class="arr">→</span></a><span class="soon">Evergem: coming soon</span></div><div class="bt"><a class="lnk" href="#groepsles" data-disc="matbarre">Bekijk het rooster van Drongen</a></div></div></div>
     </div>
-    <p class="bk-note"><span>→</span><span>Reformer en mat/barre hebben in Clubplanner elk een eigen kalender. Je gebruikt voor allebei hetzelfde account. Nog geen account? <a href="https://louloustudio.clubplanner.app/client/member/signUp" target="_blank" rel="noopener" style="text-decoration:underline">Maak het hier aan</a>.</span></p>
+    <p class="bk-note"><span>→</span><span>Elke studio heeft in Clubplanner een eigen kalender voor reformer en voor mat/barre. Je gebruikt overal hetzelfde account en dezelfde beurtenkaart. Nog geen account? <a href="https://louloustudio.clubplanner.app/client/member/signUp" target="_blank" rel="noopener" style="text-decoration:underline">Maak het hier aan</a>.</span></p>
   </div>
 </section>
 <section class="bk-sched" id="groepsles">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Live rooster</div><h2 class="sh">Boek een <em>groepsles</em></h2></div></div>
+    <div class="head"><div><div class="eyebrow">Live rooster · Drongen</div><h2 class="sh">Boek een <em>groepsles</em></h2></div></div>
     <p class="lede" style="max-width:40rem">Live uit Clubplanner: kies een dag en tik op reserveren. Je bevestigt je plaats in Clubplanner.</p>
     <div class="bk-days" id="bkDays" role="tablist" aria-label="Kies een dag"></div>
     <div class="bk-filters">
@@ -783,7 +784,7 @@ footer .giant.in span{transform:translateY(0)}
     <div class="eyebrow">Goed om te weten</div>
     <h2 class="sh">Onze <em>afspraken</em></h2>
     <div class="grid">
-      <div class="t rv"><b>Annuleren</b><p>We hanteren een 24u annulatie. Dat wil zeggen dat je je credit helaas niet terugkrijgt als je binnen de 24u voor de les annuleert, ook bij een abonnement. Een les gaat door vanaf 3 deelnemers; gaat ze niet door, dan krijg je bericht en komt je beurt automatisch terug.</p></div>
+      <div class="t rv"><b>Annuleren</b><p>We hanteren een 24u annulatie. Dat wil zeggen dat je je beurt helaas niet terugkrijgt als je binnen de 24u voor de les annuleert, ook bij een abonnement. Een les gaat door vanaf 3 deelnemers; gaat ze niet door, dan krijg je bericht en komt je beurt automatisch terug.</p></div>
       <div class="t rv"><b>Wachtlijst</b><p>Volle les? Zet je op de wachtlijst. Komt er een plaats vrij, dan schuif je automatisch door en krijg je een melding.</p></div>
       <div class="t rv"><b>Geldigheid</b><p>Starter pack 1 maand, reformerkaart 5: 3 maanden, reformerkaart 10: 6 maanden, vanaf de dag van aankoop. Abonnementen lopen minstens 1 jaar; daarna opzegbaar met een opzegtermijn van 1 maand. Ongebruikte lessen schuiven niet door.</p></div>
       <div class="t rv"><b>Grip socks</b><p>Verplicht op de reformer, om veilig te staan en de toestellen proper te houden. Vergeten? Koop een paar Loulou socks aan de balie (€12).</p></div>
@@ -820,7 +821,7 @@ footer .giant.in span{transform:translateY(0)}
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/></svg></div><div><h3>Maak een account <em>in twee minuten</em></h3><p><a href="https://louloustudio.clubplanner.app/client/member/signUp" target="_blank" rel="noopener" style="text-decoration:underline">Maak hier je account aan</a>. Daarna log je in via de ledenlogin of de app en boek je je les.</p></div></div>
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 15h3"/></svg></div><div><h3>Kies je formule <em>starter, beurten of abonnement</em></h3><p>Nieuw? Neem het starter pack (2 lessen voor €32). Anders een beurtenkaart of abonnement. Voor mat en barre zijn er aparte beurtenkaarten.</p></div></div>
         <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M9 14l2 2 4-4"/></svg></div><div><h3>Reserveer je plaats <em>in het rooster</em></h3><p>Kies dag, uur en lestype. Je ziet meteen hoeveel plaatsen er nog vrij zijn en krijgt een bevestiging per mail.</p></div></div>
-        <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17c2-1 3-3 3-6V7a4 4 0 0 1 8 0v4c0 3 1 5 3 6"/><path d="M4 19h16M9 21h6"/></svg></div><div><h3>Kom 10 minuten vroeger <em>met je grip socks</em></h3><p>Zo heb je tijd om toe te komen en je reformer in te stellen. Verhinderd? Annuleer ten laatste 24u voor de les in dezelfde app. Later annuleren of niet komen betekent dat je credit kwijt is.</p></div></div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17c2-1 3-3 3-6V7a4 4 0 0 1 8 0v4c0 3 1 5 3 6"/><path d="M4 19h16M9 21h6"/></svg></div><div><h3>Kom 10 minuten vroeger <em>met je grip socks</em></h3><p>Zo heb je tijd om toe te komen en je reformer in te stellen. Verhinderd? Annuleer ten laatste 24u voor de les in dezelfde app. Later annuleren of niet komen betekent dat je beurt verbruikt is.</p></div></div>
       </div>
       <a class="btn btn-solid" href="#kies">Reserveer nu <span class="arr">→</span></a>
     </div>
@@ -1227,14 +1228,15 @@ footer .giant.in span{transform:translateY(0)}
 <div class="lp-ov" id="lpOv" role="dialog" aria-modal="true" aria-labelledby="lpT" aria-hidden="true">
   <div class="lp">
     <button class="x" id="lpX" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="ph" style="background:#59010E;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.8rem,4vw,3rem);min-height:460px"><span style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#E4DBCE">Loulou pilates studio</span><div style="font-family:var(--serif);font-style:italic;font-size:2.2rem;color:#E4DBCE;margin-top:.8rem">binnenkort in</div><div style="font-family:var(--serif);font-size:clamp(3.6rem,7vw,5.6rem);line-height:1;margin-top:.2rem;white-space:nowrap">Evergem</div></div>
+    <div class="ph" style="background:#59010E;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.8rem,4vw,3rem);min-height:460px"><span style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#E4DBCE">Loulou pilates studio</span><div style="font-family:var(--serif);font-style:italic;font-size:2.2rem;color:#E4DBCE;margin-top:.8rem">nieuw in</div><div style="font-family:var(--serif);font-size:clamp(3.6rem,7vw,5.6rem);line-height:1;margin-top:.2rem;white-space:nowrap">Evergem</div></div>
     <div class="tx">
       <span class="dt">Nieuw · Dorpsplein 16A</span>
       <div class="eyebrow">Tweede studio</div>
-      <h2 id="lpT">Binnenkort <em style="display:block">in Evergem</em></h2>
-      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Boekingen gaan open op woensdag 16/12 om 17u.</p>
+      <h2 id="lpT">Nu te boeken <em style="display:block">in Evergem</em></h2>
+      <p>Reformer, mat en barre op het Dorpsplein in Evergem. Het reformerrooster staat online: je kan nu al je plaats boeken.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="studio#evergem" id="lpP">Meer info <span class="arr">→</span></a>
+        <a class="btn btn-solid" href="reserveren#evergem">Boek in Evergem <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="studio#evergem" id="lpP">Meer info</a>
       </div>
     </div>
   </div>
@@ -1242,7 +1244,7 @@ footer .giant.in span{transform:translateY(0)}
 <script>
 (function(){
   var ov=document.getElementById('lpOv'); if(!ov)return;
-  var KEY='loulou-popup-evergem';
+  var KEY='loulou-popup-evergem-boek';
   // homepage: always; subpages: once per browser session
   // only on the homepage, at most once per visit, and never once someone is already on their way to book
   var isHome=!!document.querySelector('main.home');
